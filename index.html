@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FootyQuiz - TEST YOUR FOOTBALL KNOWLEDGE</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f0f0f0;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  #container {
+    background: rgba(30, 30, 30, 0.9);
+    padding: 30px 40px;
+    border-radius: 12px;
+    margin-top: 40px;
+    max-width: 700px;
+    box-shadow: 0 0 15px #0077ffaa;
+  }
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #00aaff;
+    text-shadow: 0 0 5px #00aaff;
+  }
+  label {
+    display: block;
+    margin: 15px 0 5px 0;
+    font-weight: 600;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  textarea {
+    resize: vertical;
+  }
+  button {
+    margin-top: 25px;
+    background: #00aaff;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:hover {
+    background: #0088cc;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  #timer {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00ffdd;
+  }
+  #result, #message, #tally, #ejectedList {
+    margin-top: 25px;
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #00aaffaa;
+  }
+  #result strong {
+    color: #00ffaa;
+  }
+  #tally {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <h1>TEST YOUR FOOTBALL KNOWLEDGE</h1>
+  <h2>Authored by Jude Shelby, James Mwangi, and Lewis Lukoko</h2>
+
+  <div id="timer">Time Remaining: 10:00</div>
+
+  <div id="form-container">
+    <label for="username">Enter Your Full Name to Begin:</label>
+    <input type="text" id="username" autocomplete="off" />
+    <button id="startBtn">Start Quiz</button>
+  </div>
+
+  <form id="quiz-form" style="display:none;">
+    <!-- Section A -->
+    <div class="question">
+      <label>1. What is the main tactical risk of employing an “inverted full-back” system (e.g. Guardiola's)?</label>
+      <textarea name="qA1" rows="2" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>2. Which non-UEFA or CONMEBOL nation reached the quarter-finals of a World Cup before 2002?</label>
+      <textarea name="qA2" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>3. As per IFAB rules (2025), what is the maximum number of substitutions allowed in extra time of a FIFA competition?</label>
+      <textarea name="qA3" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>4. Which statistical metric, commonly used in modern football analytics, measures the probability of a shot resulting in a goal?</label>
+      <textarea name="qA4" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+
+    <!-- Section B -->
+    <div class="question">
+      <label>5. Who was the first goalkeeper to score in the Premier League during the VAR era?</label>
+      <textarea name="qB1" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>6. In the 2022/23 season, who set the record for the most goals in a single EPL season (38-game format)?</label>
+      <textarea name="qB2" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>7. Which club was the first to survive relegation after being bottom at Christmas since 2014?</label>
+      <textarea name="qB3" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>8. Who was the first manager to beat Pep Guardiola’s Manchester City three times in one EPL season?</label>
+      <textarea name="qB4" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>9. Which striker reached 100 Premier League goals during the 2023/24 season?</label>
+      <textarea name="qB5" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+
+    <!-- Section C -->
+    <div class="question">
+      <label>10. Which striker has scored five goals in 9 minutes?</label>
+      <textarea name="qC1" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>11. Suarez, Benzema, Aguero, Lewandowski: arrange in ascending order according to number of goals.</label>
+      <textarea name="qC2" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>12. Which company does David Ornstein work for?</label>
+      <textarea name="qC3" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>13. Name two football journalists trusted with transfer news.</label>
+      <textarea name="qC4" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+    <div class="question">
+      <label>14. Name the three runners-up when Real Madrid won three Champions Leagues in a row.</label>
+      <textarea name="qC5" rows="1" placeholder="Your answer here" required></textarea>
+    </div>
+
+    <button type="submit">Submit Answers</button>
+  </form>
+
+  <div id="message"></div>
+  <div id="result"></div>
+  <div id="ejectedList" style="display:none;"></div>
+</div>
+
+<script>
+(() => {
+  const answers = {
+    qA1: ['leaving half-spaces open behind the first pressing line'],
+    qA2: ['usa'],
+    qA3: ['6 total including one extra in extra time', '6 total, including one extra in extra time'],
+    qA4: ['xg', 'expected goals'],
+
+    qB1: ['asmir begovic', 'asmir begović'],
+    qB2: ['erling haaland'],
+    qB3: ['leicester city'],
+    qB4: ['jurgen klopp', 'jürgen klopp'],
+    qB5: ['erling haaland'],
+
+    qC1: ['robert lewandowski', 'lewandowski'],
+    qC2: [
+      'suarez, aguero, benzema, lewandowski',
+      'suarez aguero benzema lewandowski'
+    ],
+    qC3: ['the athletic'],
+    qC4: [
+      'fabrizio romano, david ornstein',
+      'david ornstein, fabrizio romano',
+      'fabrizio romano david ornstein',
+      'david ornstein fabrizio romano'
+    ],
+    qC5: [
+      'bayer leverkusen, juventus, liverpool',
+      'juventus, liverpool, bayer leverkusen',
+      'liverpool, juventus, bayer leverkusen',
+      'bayer leverkusen juventus liverpool',
+      'juventus liverpool bayer leverkusen',
+      'liverpool juventus bayer leverkusen'
+    ],
+  };
+
+  const formContainer = document.getElementById('form-container');
+  const startBtn = document.getElementById('startBtn');
+  const usernameInput = document.getElementById('username');
+  const quizForm = document.getElementById('quiz-form');
+  const messageDiv = document.getElementById('message');
+  const resultDiv = document.getElementById('result');
+  const timerDiv = document.getElementById('timer');
+  const ejectedListDiv = document.getElementById('ejectedList');
+
+  let username = null;
+  let timerInterval;
+  let timeLeft = 600; // 10 minutes in seconds
+  let ejectedUsers = JSON.parse(localStorage.getItem('ejectedUsers') || '[]');
+  let completedUsers = JSON.parse(localStorage.getItem('completedUsers') || '{}');
+
+  // Prevent user from leaving tab (blur event)
+  window.addEventListener('blur', () => {
+    if (username && !localStorage.getItem('finished_' + username)) {
+      alert('You left the tab. You have been ejected from the quiz.');
+      addToEjected(username);
+      showEjectedList();
+      resetQuiz();
+    }
+  });
+
+  startBtn.addEventListener('click', () => {
+    const name = usernameInput.value.trim();
+    if (!name) {
+      alert('Please enter your full name to start the quiz.');
+      return;
+    }
+    username = name.toLowerCase();
+    if (completedUsers[username]) {
+      alert('You have already completed the quiz. You will be shown the results.');
+      showResults();
+      return;
+    }
+    if (ejectedUsers.includes(username)) {
+      alert('You have been ejected previously and cannot retake the quiz.');
+      showEjectedList();
+      return;
+    }
+    formContainer.style.display = 'none';
+    quizForm.style.display = 'block';
+    startTimer();
+  });
+
+  quizForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearInterval(timerInterval);
+    let formData = new FormData(quizForm);
+    let userAnswers = {};
+    for (let [key, value] of formData.entries()) {
+      userAnswers[key] = value.trim().toLowerCase();
+    }
+    const score = gradeQuiz(userAnswers);
+    completedUsers[username] = score;
+    localStorage.setItem('completedUsers', JSON.stringify(completedUsers));
+    localStorage.setItem('finished_' + username, 'true');
+    displayScore(score);
+  });
+
+  function startTimer() {
+    timeLeft = 600; // 10 minutes
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        alert('Time is up! Your answers will be submitted automatically.');
+        quizForm.requestSubmit();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    let mins = Math.floor(timeLeft / 60);
+    let secs = timeLeft % 60;
+    timerDiv.textContent = `Time Remaining: ${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  function gradeQuiz(userAnswers) {
+    let score = 0;
+    const totalQuestions = Object.keys(answers).length;
+    for (let q in answers) {
+      let userAnswer = (userAnswers[q] || '').trim().toLowerCase();
+      let possibleAnswers = answers[q];
+      if (!userAnswer) continue;
+      // For multi-answer questions, check if userAnswer matches or partially matches any accepted answer
+      if (possibleAnswers.some(ans => partialMatch(ans, userAnswer))) {
+        score++;
+      }
+    }
+    return {score, total: totalQuestions};
+  }
+
+  // Partial match logic: Accept if all keywords in correct answer are in user answer, order doesn't matter
+  function partialMatch(correctAnswer, userAnswer) {
+    let correctWords = correctAnswer.toLowerCase().replace(/[,\.]/g, '').split(/\s+/);
+    return correctWords.every(word => userAnswer.includes(word));
+  }
+
+  function displayScore({score, total}) {
+    quizForm.style.display = 'none';
+    timerDiv.style.display = 'none';
+    messageDiv.textContent = `Thank you, ${username}. You scored ${score} out of ${total}.`;
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `<strong>Your Score:</strong> ${score} / ${total}`;
+  }
+
+  function resetQuiz() {
+    username = null;
+    quizForm.style.display = 'none';
+    formContainer.style.display = 'block';
+    timerDiv.style.display = 'none';
+    messageDiv.textContent = '';
+    resultDiv.textContent = '';
+    clearInterval(timerInterval);
+  }
+
+  function addToEjected(name) {
+    if (!ejectedUsers.includes(name)) {
+      ejectedUsers.push(name);
+      localStorage.setItem('ejectedUsers', JSON.stringify(ejectedUsers));
+    }
+    localStorage.setItem('finished_' + name, 'true');
+  }
+
+  function showEjectedList() {
+    if (ejectedUsers.length === 0) {
+      ejectedListDiv.style.display = 'none';
+      return;
+    }
+    ejectedListDiv.style.display = 'block';
+    ejectedListDiv.innerHTML = `<h3>Ejected Users:</h3><ul>${ejectedUsers.map(u => `<li>${u}</li>`).join('')}</ul>`;
+  }
+
+  function showResults() {
+    formContainer.style.display = 'none';
+    quizForm.style.display = 'none';
+    timerDiv.style.display = 'none';
+    messageDiv.textContent = `Welcome back, ${username}. You have already completed the quiz.`;
+    const score = completedUsers[username];
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `<strong>Your Score:</strong> ${score.score || score} / ${score.total || '14'}`;
+  }
+
+  // On load: show ejected list if any
+  showEjectedList();
+})();
+</script>
+
+</body>
+</html>
+
